@@ -53,30 +53,9 @@
         display: grid;
         min-height: 142px;
         align-items: start;
-        padding: 9px 42px 12px;
+        padding: 9px 12px 12px;
       }
-
-      .header-icon {
-        position: absolute;
-        top: 24px;
-        display: grid;
-        width: 40px;
-        height: 40px;
-        place-items: center;
-        padding: 0;
-        border: 0;
-        border-radius: 50%;
-        color: var(--white);
-        background: transparent;
-        cursor: pointer;
-        text-decoration: none;
-        transition: background .2s ease, transform .2s ease;
-      }
-
-      .header-icon:hover { transform: scale(1.08); background: rgba(255,255,255,.1); }
-      .header-icon:focus-visible, .transport button:focus-visible, .download:focus-visible, .seek:focus-visible, .dialog-close:focus-visible { outline: 2px solid white; outline-offset: 4px; }
-      .header-icon svg { width: 31px; height: 31px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 2; }
-      .info-button { right: 0; border: 2px solid rgba(255,255,255,.85); width: 34px; height: 34px; top: 27px; font: 500 21px/1 Georgia, serif; }
+      .transport button:focus-visible, .download:focus-visible, .seek:focus-visible { outline: 2px solid white; outline-offset: 4px; }
 
       .brand h1 {
         margin: -3px 0 0;
@@ -95,14 +74,18 @@
       .brand p { margin: 1px 0 0; font: 30px/.95 "Allura", "Brush Script MT", cursive; color: var(--white); }
       .brand p span { display: inline-block; margin-left: 3px; font-family: Georgia, serif; font-size: 30px; }
 
-      .playlist { width: min(100%, 342px); margin: -9px auto 17px; text-align: left; }
-      .playlist-toggle { display: flex; width: 100%; align-items: center; gap: 10px; padding: 10px 13px; border: 1px solid rgba(222,231,255,.42); border-radius: 12px; color: var(--white); background: rgba(19,31,80,.55); font: 500 14px/1.3 "DM Sans", system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(8px); }
-      .playlist-toggle:hover { background: rgba(39,52,111,.72); }
-      .playlist-toggle:focus-visible, .track-option:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+      .player-tools { width: min(100%, 342px); margin: 19px auto 0; }
+      .utility-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+      .utility-button { display: flex; min-height: 43px; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border: 1px solid rgba(222,231,255,.4); border-radius: 24px; color: rgba(249,248,255,.94); background: rgba(20,32,83,.55); font: 500 12px/1.2 "DM Sans", system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(8px); transition: background .2s ease, border-color .2s ease; }
+      .utility-button:hover { border-color: rgba(255,255,255,.72); background: rgba(48,59,126,.72); }
+      .utility-button:focus-visible, .track-option:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+      .utility-button svg { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+      .utility-button:disabled { opacity: .6; cursor: wait; }
+      .playlist-toggle[aria-expanded="true"] { border-color: rgba(212,190,255,.78); background: rgba(69,62,142,.7); }
       .playlist-count { margin-left: auto; color: var(--mist); font-size: 12px; }
       .playlist-chevron { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; transition: transform .2s ease; }
       .playlist-toggle[aria-expanded="true"] .playlist-chevron { transform: rotate(180deg); }
-      .playlist-panel { margin-top: 7px; padding: 6px; border: 1px solid rgba(222,231,255,.3); border-radius: 13px; background: rgba(12,23,65,.86); box-shadow: 0 12px 28px rgba(4,10,35,.25); backdrop-filter: blur(12px); }
+      .playlist-panel { margin-bottom: 8px; padding: 6px; border: 1px solid rgba(222,231,255,.3); border-radius: 13px; background: rgba(12,23,65,.86); box-shadow: 0 12px 28px rgba(4,10,35,.25); backdrop-filter: blur(12px); }
       .playlist-panel[hidden] { display: none; }
       .playlist-items { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
       .track-option { display: grid; width: 100%; grid-template-columns: 30px 1fr auto; align-items: center; gap: 9px; padding: 9px 10px; border: 0; border-radius: 8px; color: var(--white); background: transparent; font: inherit; text-align: left; cursor: pointer; }
@@ -187,29 +170,7 @@
       .signoff-rule span { font-size: 26px; line-height: 1; }
       .signoff p { margin: 4px 0 -6px; font: 30px/1 "Allura", "Brush Script MT", cursive; }
       .signoff strong { display: block; font: 43px/1 "Allura", "Brush Script MT", cursive; font-weight: 400; }
-
-      .update-area { margin: 17px 0 0; }
-      .update-button { padding: 8px 15px; border: 1px solid rgba(225,231,255,.4); border-radius: 20px; color: rgba(245,246,255,.82); background: rgba(18,31,82,.32); font: 500 12px/1 "DM Sans", system-ui, sans-serif; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
-      .update-button:hover { border-color: rgba(255,255,255,.75); background: rgba(40,55,115,.65); }
-      .update-button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
-      .update-button:disabled { opacity: .6; cursor: wait; }
       .update-status { min-height: 16px; margin: 7px 0 0; color: rgba(231,237,255,.7); font-size: 11px; }
-
-      .dialog {
-        width: min(calc(100% - 32px), 370px);
-        padding: 26px;
-        border: 1px solid rgba(222, 193, 255, .7);
-        border-radius: 20px;
-        color: var(--white);
-        background: linear-gradient(145deg, #24235d, #101a48);
-        box-shadow: 0 18px 70px rgba(0,0,0,.45);
-        text-align: center;
-      }
-
-      .dialog::backdrop { background: rgba(7, 14, 42, .65); backdrop-filter: blur(5px); }
-      .dialog h2 { margin: 0 0 8px; font: 36px/1 "Allura", cursive; }
-      .dialog p { margin: 0 0 20px; color: var(--mist); line-height: 1.6; }
-      .dialog-close { padding: 9px 18px; border: 1px solid rgba(255,255,255,.6); border-radius: 20px; color: var(--white); background: transparent; font: inherit; cursor: pointer; }
 
       @media (min-width: 700px) {
         body { padding-top: 23px; padding-bottom: 38px; }
@@ -239,7 +200,6 @@
           <div class="brand-divider" aria-hidden="true"><span>♥</span></div>
           <p>we love you <span>♡</span></p>
         </div>
-        <button class="header-icon info-button" id="info" type="button" aria-label="About this song">i</button>
       </header>
 
       <figure class="cover">
@@ -250,17 +210,6 @@
         <h2 class="track-title" id="track-title">Mama, Mama (2026)</h2>
         <p class="artist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18c0 1.7-1.6 3-3.5 3S2 20.7 2 19s1.6-3 3.5-3S9 16.3 9 18Zm12-2c0 1.7-1.6 3-3.5 3S14 17.7 14 16s1.6-3 3.5-3 3.5 1.3 3.5 3Z"/></svg> <span id="artist">Angus</span></p>
         <p class="dedication" id="dedication">A song filled with love, from New Zealand... ♡</p>
-      </section>
-
-      <section class="playlist" aria-label="Song playlist">
-        <button class="playlist-toggle" id="playlist-toggle" type="button" aria-controls="track-list" aria-expanded="false">
-          <span>Track list</span>
-          <span class="playlist-count" id="playlist-count">Loading…</span>
-          <svg class="playlist-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6" /></svg>
-        </button>
-        <div class="playlist-panel" id="track-list" hidden>
-          <ol class="playlist-items" id="track-items"></ol>
-        </div>
       </section>
 
       <section class="player" id="player" aria-label="Song player">
@@ -304,17 +253,24 @@
         <strong>Angus ♡</strong>
       </footer>
 
-      <div class="update-area">
-        <button class="update-button" id="update" type="button">Check for updates</button>
+      <div class="player-tools">
+        <div class="playlist-panel" id="track-list" hidden>
+          <ol class="playlist-items" id="track-items"></ol>
+        </div>
+        <div class="utility-row">
+          <button class="utility-button playlist-toggle" id="playlist-toggle" type="button" aria-controls="track-list" aria-expanded="false">
+            <svg class="playlist-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9" /></svg>
+            <span>Track list</span>
+            <span class="playlist-count" id="playlist-count">Loading…</span>
+          </button>
+          <button class="utility-button update-button" id="update" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 8A6.5 6.5 0 0 0 5 4.5L3.5 6M3.5 2.8V6H7M3.5 12A6.5 6.5 0 0 0 15 15.5l1.5-1.5M16.5 17.2V14H13" /></svg>
+            <span>Update</span>
+          </button>
+        </div>
         <p class="update-status" id="update-status" role="status" aria-live="polite"></p>
       </div>
     </main>
-
-    <dialog class="dialog" id="about-dialog" aria-labelledby="dialog-title">
-      <h2 id="dialog-title">A little note</h2>
-      <p>A song made with love for Mama, Mama — choose a year and listen to all three songs.</p>
-      <button class="dialog-close" id="close-dialog" type="button">Back to the song</button>
-    </dialog>
 
     <script>
       const manifestUrl = new URL("tracks.json", document.baseURI).href;
@@ -325,7 +281,6 @@
       const duration = document.querySelector("#duration");
       const error = document.querySelector("#error");
       const repeatButton = document.querySelector("#repeat");
-      const aboutDialog = document.querySelector("#about-dialog");
       const coverArt = document.querySelector("#cover-art");
       const downloadLink = document.querySelector("#download");
       const updateButton = document.querySelector("#update");
@@ -497,8 +452,6 @@
         repeatButton.setAttribute("aria-label", audio.loop ? "Repeat on" : "Repeat off");
       });
 
-      document.querySelector("#info").addEventListener("click", () => aboutDialog.showModal());
-      document.querySelector("#close-dialog").addEventListener("click", () => aboutDialog.close());
       updateButton.addEventListener("click", () => refreshPlaylist());
       playlistToggle.addEventListener("click", () => setPlaylistOpen(trackList.hidden));
 
