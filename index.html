@@ -96,6 +96,25 @@
       .brand p { margin: 1px 0 0; font: 30px/.95 "Allura", "Brush Script MT", cursive; color: var(--white); }
       .brand p span { display: inline-block; margin-left: 3px; font-family: Georgia, serif; font-size: 30px; }
 
+      .playlist { width: min(100%, 342px); margin: -9px auto 17px; text-align: left; }
+      .playlist-toggle { display: flex; width: 100%; align-items: center; gap: 10px; padding: 10px 13px; border: 1px solid rgba(222,231,255,.42); border-radius: 12px; color: var(--white); background: rgba(19,31,80,.55); font: 500 14px/1.3 "DM Sans", system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(8px); }
+      .playlist-toggle:hover { background: rgba(39,52,111,.72); }
+      .playlist-toggle:focus-visible, .track-option:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+      .playlist-count { margin-left: auto; color: var(--mist); font-size: 12px; }
+      .playlist-chevron { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; transition: transform .2s ease; }
+      .playlist-toggle[aria-expanded="true"] .playlist-chevron { transform: rotate(180deg); }
+      .playlist-panel { margin-top: 7px; padding: 6px; border: 1px solid rgba(222,231,255,.3); border-radius: 13px; background: rgba(12,23,65,.86); box-shadow: 0 12px 28px rgba(4,10,35,.25); backdrop-filter: blur(12px); }
+      .playlist-panel[hidden] { display: none; }
+      .playlist-items { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+      .track-option { display: grid; width: 100%; grid-template-columns: 30px 1fr auto; align-items: center; gap: 9px; padding: 9px 10px; border: 0; border-radius: 8px; color: var(--white); background: transparent; font: inherit; text-align: left; cursor: pointer; }
+      .track-option:hover { background: rgba(255,255,255,.08); }
+      .track-option[aria-current="true"] { background: rgba(137,143,255,.2); box-shadow: inset 2px 0 #cfb9ff; }
+      .track-number { color: #c7cfff; font-size: 12px; font-variant-numeric: tabular-nums; }
+      .track-option-copy { display: grid; gap: 2px; min-width: 0; }
+      .track-option-title { overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+      .track-option-artist { color: #cbd7f4; font-size: 11px; }
+      .track-option-state { color: #e0b9ff; font-size: 11px; }
+
       .cover {
         position: relative;
         width: min(100%, 342px);
@@ -216,9 +235,9 @@
   <body>
     <main class="page">
       <header class="header">
-        <a class="header-icon menu-link" href="#player" aria-label="Jump to song player">
+        <button class="header-icon menu-link" id="header-playlist-toggle" type="button" aria-controls="track-list" aria-expanded="false" aria-label="Show track list">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h24M4 16h24M4 24h24" /></svg>
-        </a>
+        </button>
         <div class="brand">
           <h1>Mama, Mama</h1>
           <div class="brand-divider" aria-hidden="true"><span>♥</span></div>
@@ -235,6 +254,17 @@
         <h2 class="track-title" id="track-title">Mama, Mama (2026)</h2>
         <p class="artist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18c0 1.7-1.6 3-3.5 3S2 20.7 2 19s1.6-3 3.5-3S9 16.3 9 18Zm12-2c0 1.7-1.6 3-3.5 3S14 17.7 14 16s1.6-3 3.5-3 3.5 1.3 3.5 3Z"/></svg> <span id="artist">Angus</span></p>
         <p class="dedication" id="dedication">A song filled with love, from New Zealand... ♡</p>
+      </section>
+
+      <section class="playlist" aria-label="Song playlist">
+        <button class="playlist-toggle" id="playlist-toggle" type="button" aria-controls="track-list" aria-expanded="false">
+          <span>Track list</span>
+          <span class="playlist-count" id="playlist-count">Loading…</span>
+          <svg class="playlist-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6" /></svg>
+        </button>
+        <div class="playlist-panel" id="track-list" hidden>
+          <ol class="playlist-items" id="track-items"></ol>
+        </div>
       </section>
 
       <section class="player" id="player" aria-label="Song player">
@@ -304,6 +334,13 @@
       const downloadLink = document.querySelector("#download");
       const updateButton = document.querySelector("#update");
       const updateStatus = document.querySelector("#update-status");
+      const trackItems = document.querySelector("#track-items");
+      const trackList = document.querySelector("#track-list");
+      const trackCount = document.querySelector("#playlist-count");
+      const playlistToggles = [
+        document.querySelector("#playlist-toggle"),
+        document.querySelector("#header-playlist-toggle"),
+      ];
       let tracks = [];
       let trackIndex = -1;
       let shuffleEnabled = false;
@@ -322,6 +359,51 @@
         current.textContent = formatTime(audio.currentTime);
       }
 
+      function setPlaylistOpen(open) {
+        trackList.hidden = !open;
+        playlistToggles.forEach((button) => {
+          button.setAttribute("aria-expanded", String(open));
+          if (button.id === "header-playlist-toggle") {
+            button.setAttribute("aria-label", open ? "Hide track list" : "Show track list");
+          }
+        });
+      }
+
+      function renderTrackList() {
+        trackCount.textContent = `${tracks.length} ${tracks.length === 1 ? "song" : "songs"}`;
+        trackItems.replaceChildren();
+        tracks.forEach((track, index) => {
+          const item = document.createElement("li");
+          const button = document.createElement("button");
+          button.className = "track-option";
+          button.type = "button";
+          button.setAttribute("aria-current", String(index === trackIndex));
+
+          const number = document.createElement("span");
+          number.className = "track-number";
+          number.textContent = String(index + 1).padStart(2, "0");
+
+          const copy = document.createElement("span");
+          copy.className = "track-option-copy";
+          const title = document.createElement("span");
+          title.className = "track-option-title";
+          title.textContent = track.title;
+          const artistName = document.createElement("span");
+          artistName.className = "track-option-artist";
+          artistName.textContent = track.artist;
+          copy.append(title, artistName);
+
+          const state = document.createElement("span");
+          state.className = "track-option-state";
+          state.textContent = index === trackIndex ? "CURRENT" : "▶";
+
+          button.append(number, copy, state);
+          button.addEventListener("click", () => loadTrack(index, true));
+          item.append(button);
+          trackItems.append(item);
+        });
+      }
+
       function loadTrack(index, autoplay = false) {
         const track = tracks[index];
         if (!track) return;
@@ -334,6 +416,7 @@
         document.querySelector("#track-title").textContent = track.title;
         document.querySelector("#artist").textContent = track.artist;
         document.querySelector("#dedication").textContent = track.dedication;
+        renderTrackList();
         downloadLink.href = audio.src;
         downloadLink.download = track.downloadName || `${track.title}.mp3`;
         downloadLink.removeAttribute("aria-disabled");
@@ -429,6 +512,9 @@
       document.querySelector("#info").addEventListener("click", () => aboutDialog.showModal());
       document.querySelector("#close-dialog").addEventListener("click", () => aboutDialog.close());
       updateButton.addEventListener("click", () => refreshPlaylist());
+      playlistToggles.forEach((button) => {
+        button.addEventListener("click", () => setPlaylistOpen(trackList.hidden));
+      });
 
       audio.addEventListener("play", () => {
         playButton.setAttribute("aria-pressed", "true");
