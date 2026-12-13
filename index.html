@@ -55,7 +55,7 @@
         align-items: start;
         padding: 9px 12px 12px;
       }
-      .transport button:focus-visible, .download:focus-visible, .seek:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+      .transport button:focus-visible, .seek:focus-visible { outline: 2px solid white; outline-offset: 4px; }
 
       .brand h1 {
         margin: -3px 0 0;
@@ -74,7 +74,7 @@
       .brand p { margin: 1px 0 0; font: 30px/.95 "Allura", "Brush Script MT", cursive; color: var(--white); }
       .brand p span { display: inline-block; margin-left: 3px; font-family: Georgia, serif; font-size: 30px; }
 
-      .bottom-nav { position: fixed; z-index: 30; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); left: 12px; display: grid; width: min(calc(100% - 24px), 560px); grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; margin: 0 auto; padding: 7px 6px; border: 1px solid rgba(255,255,255,.13); border-radius: 25px; background: rgba(26, 21, 23, .88); box-shadow: 0 12px 36px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.07); backdrop-filter: blur(18px) saturate(1.25); }
+      .bottom-nav { position: fixed; z-index: 30; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); left: 12px; display: grid; width: min(calc(100% - 24px), 560px); grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; margin: 0 auto; padding: 7px 6px; border: 2px solid transparent; border-radius: 25px; background: linear-gradient(rgba(41,45,119,.88), rgba(41,45,119,.88)) padding-box, linear-gradient(115deg, #f4b4ff, #9fcaff, #f4b4ff) border-box; box-shadow: 0 12px 36px rgba(0,0,0,.42), 0 0 22px rgba(181,157,255,.18), inset 0 0 18px rgba(255,255,255,.06); backdrop-filter: blur(18px) saturate(1.25); }
       .nav-item { display: grid; min-width: 0; min-height: 57px; align-content: center; justify-items: center; gap: 3px; padding: 4px 2px; border: 0; border-radius: 16px; color: #e9dcd4; background: transparent; font: 500 10px/1.15 "DM Sans", system-ui, sans-serif; cursor: pointer; transition: color .18s ease, background .18s ease, transform .18s ease; }
       .nav-item:hover { color: #fff; background: rgba(255,255,255,.08); }
       .nav-item:active { transform: scale(.94); }
@@ -158,29 +158,6 @@
       .transport #shuffle[aria-pressed="true"] { color: var(--cyan); }
       .error { min-height: 16px; margin: -12px 0 7px; color: #ffd2d0; font-size: 12px; }
 
-      .download {
-        display: flex;
-        width: min(100%, 342px);
-        min-height: 78px;
-        align-items: center;
-        justify-content: center;
-        gap: 15px;
-        margin: 0 auto;
-        border: 2px solid transparent;
-        border-radius: 50px;
-        color: var(--white);
-        background: linear-gradient(rgba(41, 45, 119, .68), rgba(41, 45, 119, .68)) padding-box, linear-gradient(115deg, #f4b4ff, #9fcaff, #f4b4ff) border-box;
-        box-shadow: 0 0 22px rgba(181, 157, 255, .22), inset 0 0 18px rgba(255,255,255,.06);
-        text-decoration: none;
-        transition: transform .2s ease, background .2s ease;
-      }
-
-      .download:hover { transform: translateY(-2px); background: linear-gradient(rgba(79, 76, 161, .82), rgba(79, 76, 161, .82)) padding-box, linear-gradient(115deg, #f4b4ff, #9fcaff, #f4b4ff) border-box; }
-      .download svg { width: 33px; height: 33px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.3; }
-      .download-copy { display: grid; gap: 2px; text-align: left; }
-      .download-copy strong { font-size: 20px; font-weight: 500; }
-      .download-copy span { color: #e3e6ff; font-size: 13px; }
-
       .update-status { min-height: 16px; margin: 7px 0 0; color: rgba(231,237,255,.7); font-size: 11px; }
 
       @media (min-width: 700px) {
@@ -195,7 +172,6 @@
         .transport { margin-right: 7px; margin-left: 7px; }
         .transport button { width: 40px; flex-basis: 40px; }
         .transport .play-button { width: 70px; height: 70px; flex-basis: 70px; }
-        .download { min-height: 72px; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -252,11 +228,6 @@
         </div>
         <p class="error" id="error" role="status" aria-live="polite"></p>
       </section>
-
-      <a class="download" id="download" href="#" aria-disabled="true">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v18m0 0 7-7m-7 7-7-7M5 23v5h22v-5"/></svg>
-        <span class="download-copy"><strong>Download</strong><span>Save for offline listening</span></span>
-      </a>
 
     </main>
 
@@ -326,7 +297,6 @@
       const error = document.querySelector("#error");
       const repeatButton = document.querySelector("#repeat");
       const coverArt = document.querySelector("#cover-art");
-      const downloadLink = document.querySelector("#download");
       const updateButton = document.querySelector("#update");
       const updateStatus = document.querySelector("#update-status");
       const trackItems = document.querySelector("#track-items");
@@ -405,9 +375,6 @@
         document.querySelector("#track-title").textContent = track.title;
         document.querySelector("#artist").textContent = track.artist;
         renderTrackList();
-        downloadLink.href = audio.src;
-        downloadLink.download = track.downloadName || `${track.title}.mp3`;
-        downloadLink.removeAttribute("aria-disabled");
         downloadMenuButton.disabled = false;
         current.textContent = "0:00";
         duration.textContent = "0:00";
@@ -468,6 +435,18 @@
           return;
         }
         loadTrack((trackIndex - 1 + tracks.length) % tracks.length, true);
+      }
+
+      function downloadCurrentTrack() {
+        const track = tracks[trackIndex];
+        if (!track) return;
+        const link = document.createElement("a");
+        link.href = audio.src;
+        link.download = track.downloadName || `${track.title}.mp3`;
+        link.hidden = true;
+        document.body.append(link);
+        link.click();
+        link.remove();
       }
 
       function showArtistAbout() {
@@ -536,7 +515,7 @@
       document.querySelector("#nav-player").addEventListener("click", () => {
         document.querySelector("#player").scrollIntoView({ behavior: "smooth", block: "center" });
       });
-      downloadMenuButton.addEventListener("click", () => downloadLink.click());
+      downloadMenuButton.addEventListener("click", downloadCurrentTrack);
       document.querySelector("#nav-tracks").addEventListener("click", () => tracksDialog.showModal());
       document.querySelector("#nav-about").addEventListener("click", showArtistAbout);
       document.querySelector("#nav-star").addEventListener("click", sendStars);
