@@ -7,8 +7,7 @@
       "artist": "Finley",
       "audio": "songs/Mama Mama, we love you - Finley 2024.mp3",
       "downloadName": "Mama Mama, we love you - Finley 2024.mp3",
-      "cover": "covers/We love you mama - 2024.jpg",
-      "dedication": "A song filled with love, from New Zealand... ♡"
+      "cover": "covers/We love you mama - 2024.jpg"
     },
     {
       "id": "2025",
@@ -16,8 +15,7 @@
       "artist": "Finley",
       "audio": "songs/Mama Mama, we love you - Finley 2025.mp3",
       "downloadName": "Mama Mama, we love you - Finley 2025.mp3",
-      "cover": "covers/We love you mama - 2025.jpg",
-      "dedication": "A song filled with love, from New Zealand... ♡"
+      "cover": "covers/We love you mama - 2025.jpg"
     },
     {
       "id": "2026",
@@ -25,8 +23,7 @@
       "artist": "Angus",
       "audio": "songs/Mama Mama, we love you - 2026 (F&R).mp3",
       "downloadName": "Mama Mama, we love you - 2026 (F&R).mp3",
-      "cover": "covers/We love you mama - 2026.png",
-      "dedication": "A song filled with love, from New Zealand... ♡"
+      "cover": "covers/We love you mama - 2026.png"
     }
   ]
 }
