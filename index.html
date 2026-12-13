@@ -291,7 +291,7 @@
     </dialog>
 
     <script>
-      const manifestUrl = "https://raw.githubusercontent.com/angusuwatson/mama-mama-song-site/main/tracks.json";
+      const manifestUrl = new URL("tracks.json", document.baseURI).href;
       const audio = document.querySelector("#audio");
       const playButton = document.querySelector("#play");
       const seek = document.querySelector("#seek");
@@ -327,9 +327,9 @@
         if (!track) return;
         trackIndex = index;
         audio.pause();
-        audio.src = new URL(track.audio, manifestUrl).href;
+        audio.src = new URL(track.audio, document.baseURI).href;
         audio.load();
-        coverArt.src = new URL(track.cover, manifestUrl).href;
+        coverArt.src = new URL(track.cover, document.baseURI).href;
         coverArt.alt = `${track.title} album cover`;
         document.querySelector("#track-title").textContent = track.title;
         document.querySelector("#artist").textContent = track.artist;

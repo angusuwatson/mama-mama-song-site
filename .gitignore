@@ -1,4 +1,5 @@
 *.mp3
+!/songs/*.mp3
 *.zip
 /album-art.jpg
 /We love you mama - 2024.jpg
