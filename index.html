@@ -21,15 +21,16 @@
 
       * { box-sizing: border-box; }
 
-      html { scroll-behavior: smooth; }
+      html { height: 100%; overflow: hidden; }
 
       body {
         position: relative;
         isolation: isolate;
+        height: 100svh;
         min-height: 100svh;
         margin: 0;
-        padding: 12px 18px calc(118px + env(safe-area-inset-bottom));
-        overflow-x: hidden;
+        padding: 8px 18px calc(76px + env(safe-area-inset-bottom));
+        overflow: hidden;
         color: var(--white);
         background-color: #172756;
         background-image:
@@ -44,14 +45,19 @@
 
       .page {
         width: min(100%, 470px);
+        height: 100%;
         margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-evenly;
         text-align: center;
       }
 
       .header {
         position: relative;
         display: grid;
-        min-height: 142px;
+        min-height: clamp(100px, 16svh, 142px);
         align-items: start;
         padding: 9px 12px 12px;
       }
@@ -74,8 +80,8 @@
       .brand p { margin: 1px 0 0; font: 30px/.95 "Allura", "Brush Script MT", cursive; color: var(--white); }
       .brand p span { display: inline-block; margin-left: 3px; font-family: Georgia, serif; font-size: 30px; }
 
-      .bottom-nav { position: fixed; z-index: 30; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); left: 12px; display: grid; width: min(calc(100% - 24px), 560px); grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; margin: 0 auto; padding: 7px 6px; border: 2px solid transparent; border-radius: 25px; background: linear-gradient(rgba(41,45,119,.88), rgba(41,45,119,.88)) padding-box, linear-gradient(115deg, #f4b4ff, #9fcaff, #f4b4ff) border-box; box-shadow: 0 12px 36px rgba(0,0,0,.42), 0 0 22px rgba(181,157,255,.18), inset 0 0 18px rgba(255,255,255,.06); backdrop-filter: blur(18px) saturate(1.25); }
-      .nav-item { display: grid; min-width: 0; min-height: 57px; align-content: center; justify-items: center; gap: 3px; padding: 4px 2px; border: 0; border-radius: 16px; color: #e9dcd4; background: transparent; font: 500 10px/1.15 "DM Sans", system-ui, sans-serif; cursor: pointer; transition: color .18s ease, background .18s ease, transform .18s ease; }
+      .bottom-nav { position: fixed; z-index: 30; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); left: 12px; display: grid; width: min(calc(100% - 24px), 560px); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; margin: 0 auto; padding: 5px 6px; border: 2px solid transparent; border-radius: 25px; background: linear-gradient(rgba(41,45,119,.88), rgba(41,45,119,.88)) padding-box, linear-gradient(115deg, #f4b4ff, #9fcaff, #f4b4ff) border-box; box-shadow: 0 12px 36px rgba(0,0,0,.42), 0 0 22px rgba(181,157,255,.18), inset 0 0 18px rgba(255,255,255,.06); backdrop-filter: blur(18px) saturate(1.25); }
+      .nav-item { display: grid; min-width: 0; min-height: 49px; align-content: center; justify-items: center; gap: 3px; padding: 4px 2px; border: 0; border-radius: 16px; color: #e9dcd4; background: transparent; font: 500 10px/1.15 "DM Sans", system-ui, sans-serif; cursor: pointer; transition: color .18s ease, background .18s ease, transform .18s ease; }
       .nav-item:hover { color: #fff; background: rgba(255,255,255,.08); }
       .nav-item:active { transform: scale(.94); }
       .nav-item:disabled { opacity: .52; cursor: not-allowed; }
@@ -108,17 +114,17 @@
       .about-copy { margin: 11px 0 18px; color: #e6e7ff; font: 16px/1.65 "DM Sans", system-ui, sans-serif; }
       .about-copy em { color: #d8bfff; font-style: normal; }
 
-      .star-layer { position: fixed; z-index: 40; inset: 0; overflow: hidden; pointer-events: none; }
-      .floating-star { position: absolute; color: var(--star-color); font-size: var(--star-size); line-height: 1; text-shadow: 0 0 12px currentColor; animation: star-rise var(--star-duration) cubic-bezier(.15,.65,.28,1) var(--star-delay) forwards; will-change: transform, opacity; }
-      @keyframes star-rise {
+      .love-layer { position: fixed; z-index: 40; inset: 0; overflow: hidden; pointer-events: none; }
+      .floating-heart { position: absolute; color: var(--heart-color); font-size: var(--heart-size); line-height: 1; text-shadow: 0 0 12px currentColor; animation: heart-rise var(--heart-duration) cubic-bezier(.15,.65,.28,1) var(--heart-delay) forwards; will-change: transform, opacity; }
+      @keyframes heart-rise {
         0% { opacity: 0; transform: translate(-50%, 0) scale(.35) rotate(0deg); }
         14% { opacity: 1; }
-        100% { opacity: 0; transform: translate(calc(-50% + var(--star-drift)), -190px) scale(1.2) rotate(var(--star-spin)); }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--heart-drift)), -190px) scale(1.2) rotate(var(--heart-spin)); }
       }
 
       .cover {
         position: relative;
-        width: min(100%, 280px);
+        width: min(100%, 280px, 32svh);
         aspect-ratio: 1;
         margin: 4px auto 22px;
         overflow: hidden;
@@ -161,22 +167,49 @@
       .update-status { min-height: 16px; margin: 7px 0 0; color: rgba(231,237,255,.7); font-size: 11px; }
 
       @media (min-width: 700px) {
-        body { padding-top: 23px; padding-bottom: 38px; }
+        body { padding-top: 14px; }
         .header { min-height: 147px; }
       }
 
       @media (max-width: 380px) {
         body { padding-right: 15px; padding-left: 15px; }
-        .header { min-height: 129px; padding-right: 36px; padding-left: 36px; }
-        .cover { width: min(100%, 255px); margin-bottom: 19px; border-radius: 25px; }
+        .header { min-height: clamp(86px, 14svh, 112px); padding-right: 18px; padding-left: 18px; }
+        .cover { width: min(100%, 255px, 32svh); margin-bottom: 12px; border-radius: 25px; }
         .transport { margin-right: 7px; margin-left: 7px; }
         .transport button { width: 40px; flex-basis: 40px; }
         .transport .play-button { width: 70px; height: 70px; flex-basis: 70px; }
       }
 
+      @media (max-height: 720px) {
+        body { padding-top: 5px; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+        .header { min-height: clamp(70px, 12svh, 86px); padding-top: 4px; padding-bottom: 4px; }
+        .brand h1 { font-size: clamp(40px, 9svh, 52px); }
+        .brand p { font-size: clamp(24px, 5.5svh, 29px); }
+        .cover { width: min(100%, 210px, 31svh); margin: 0 auto 7px; border-radius: 22px; }
+        .track-title { font-size: clamp(20px, 4.2svh, 25px); }
+        .artist { margin: 3px 0 0; font-size: 17px; }
+        .transport { margin-top: 3px; margin-bottom: 8px; }
+        .transport .play-button { width: 64px; height: 64px; flex-basis: 64px; }
+        .timeline { font-size: 14px; }
+        .error { min-height: 12px; margin-bottom: 3px; }
+      }
+
+      @media (max-height: 560px) {
+        body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+        .header { min-height: 58px; }
+        .brand h1 { font-size: 36px; }
+        .brand p { font-size: 22px; }
+        .cover { width: min(100%, 170px, 26svh); margin-bottom: 3px; border-radius: 18px; }
+        .track-title { font-size: 19px; }
+        .artist { font-size: 15px; }
+        .transport { margin: 1px 8px 5px; }
+        .transport .play-button { width: 56px; height: 56px; flex-basis: 56px; }
+        .nav-item { min-height: 43px; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-        .floating-star { animation-duration: .01ms !important; }
+        .floating-heart { animation-duration: .01ms !important; }
       }
     </style>
   </head>
@@ -264,10 +297,6 @@
     </dialog>
 
     <nav class="bottom-nav" aria-label="Music player menu">
-      <button class="nav-item" id="nav-player" type="button" aria-label="Player">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12H3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3v-7H4Zm16 0h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3v-7h2Z" transform="translate(1 0)"/></svg>
-        <span>Player</span>
-      </button>
       <button class="nav-item" id="nav-download" type="button" aria-label="Download current track" disabled>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v4h16v-4"/></svg>
         <span>Download</span>
@@ -280,12 +309,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
         <span>About</span>
       </button>
-      <button class="nav-item" id="nav-star" type="button" aria-label="Send stars">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9L12 2.8Z"/></svg>
-        <span>Star</span>
+      <button class="nav-item" id="nav-love" type="button" aria-label="Love it">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="filled-icon" d="M20.8 8.8c0 5.2-8.8 10.7-8.8 10.7S3.2 14 3.2 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z"/></svg>
+        <span>Love it</span>
       </button>
     </nav>
-    <div class="star-layer" id="star-layer" aria-hidden="true"></div>
+    <div class="love-layer" id="love-layer" aria-hidden="true"></div>
 
     <script>
       const manifestUrl = new URL("tracks.json", document.baseURI).href;
@@ -306,7 +335,7 @@
       const aboutHeading = document.querySelector("#about-heading");
       const aboutCopy = document.querySelector("#about-copy");
       const downloadMenuButton = document.querySelector("#nav-download");
-      const starLayer = document.querySelector("#star-layer");
+      const loveLayer = document.querySelector("#love-layer");
       let tracks = [];
       let trackIndex = -1;
       let shuffleEnabled = false;
@@ -460,26 +489,26 @@
         aboutDialog.showModal();
       }
 
-      function sendStars() {
-        const button = document.querySelector("#nav-star");
+      function sendLove() {
+        const button = document.querySelector("#nav-love");
         const bounds = button.getBoundingClientRect();
-        const colors = ["#ffe88a", "#fff8e9", "#f0b8ff", "#8de9ff"];
-        const glyphs = ["★", "✦", "✧", "✦"];
+        const colors = ["#ff8fb0", "#fff0f6", "#f0b8ff", "#8de9ff"];
+        const glyphs = ["♥", "♡", "♥", "♥"];
 
         for (let i = 0; i < 14; i += 1) {
-          const star = document.createElement("span");
-          star.className = "floating-star";
-          star.textContent = glyphs[i % glyphs.length];
-          star.style.left = `${bounds.left + bounds.width / 2 + (Math.random() - 0.5) * 20}px`;
-          star.style.top = `${bounds.top + 5}px`;
-          star.style.setProperty("--star-color", colors[i % colors.length]);
-          star.style.setProperty("--star-size", `${13 + Math.random() * 17}px`);
-          star.style.setProperty("--star-drift", `${(Math.random() - 0.5) * 170}px`);
-          star.style.setProperty("--star-spin", `${(Math.random() - 0.5) * 100}deg`);
-          star.style.setProperty("--star-duration", `${1.15 + Math.random() * 0.8}s`);
-          star.style.setProperty("--star-delay", `${Math.random() * 0.2}s`);
-          star.addEventListener("animationend", () => star.remove(), { once: true });
-          starLayer.append(star);
+          const heart = document.createElement("span");
+          heart.className = "floating-heart";
+          heart.textContent = glyphs[i % glyphs.length];
+          heart.style.left = `${bounds.left + bounds.width / 2 + (Math.random() - 0.5) * 20}px`;
+          heart.style.top = `${bounds.top + 5}px`;
+          heart.style.setProperty("--heart-color", colors[i % colors.length]);
+          heart.style.setProperty("--heart-size", `${13 + Math.random() * 17}px`);
+          heart.style.setProperty("--heart-drift", `${(Math.random() - 0.5) * 170}px`);
+          heart.style.setProperty("--heart-spin", `${(Math.random() - 0.5) * 100}deg`);
+          heart.style.setProperty("--heart-duration", `${1.15 + Math.random() * 0.8}s`);
+          heart.style.setProperty("--heart-delay", `${Math.random() * 0.2}s`);
+          heart.addEventListener("animationend", () => heart.remove(), { once: true });
+          loveLayer.append(heart);
         }
       }
 
@@ -512,13 +541,10 @@
       });
 
       updateButton.addEventListener("click", () => refreshPlaylist());
-      document.querySelector("#nav-player").addEventListener("click", () => {
-        document.querySelector("#player").scrollIntoView({ behavior: "smooth", block: "center" });
-      });
       downloadMenuButton.addEventListener("click", downloadCurrentTrack);
       document.querySelector("#nav-tracks").addEventListener("click", () => tracksDialog.showModal());
       document.querySelector("#nav-about").addEventListener("click", showArtistAbout);
-      document.querySelector("#nav-star").addEventListener("click", sendStars);
+      document.querySelector("#nav-love").addEventListener("click", sendLove);
       document.querySelector("#close-tracks").addEventListener("click", () => tracksDialog.close());
       document.querySelector("#close-about").addEventListener("click", () => aboutDialog.close());
       document.querySelector("#done-about").addEventListener("click", () => aboutDialog.close());
