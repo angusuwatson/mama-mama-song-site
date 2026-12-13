@@ -99,9 +99,9 @@
 
       .cover {
         position: relative;
-        width: min(100%, 342px);
+        width: min(100%, 280px);
         aspect-ratio: 1;
-        margin: 4px auto 27px;
+        margin: 4px auto 22px;
         overflow: hidden;
         border: 2px solid rgba(178, 178, 255, .96);
         border-radius: 31px;
@@ -164,12 +164,6 @@
       .download-copy strong { font-size: 20px; font-weight: 500; }
       .download-copy span { color: #e3e6ff; font-size: 13px; }
 
-      .signoff { margin: 30px 0 0; color: #f2edff; }
-      .signoff-rule { display: flex; align-items: center; gap: 14px; color: var(--white); }
-      .signoff-rule::before, .signoff-rule::after { height: 1px; flex: 1; background: rgba(230,231,255,.52); content: ""; }
-      .signoff-rule span { font-size: 26px; line-height: 1; }
-      .signoff p { margin: 4px 0 -6px; font: 30px/1 "Allura", "Brush Script MT", cursive; }
-      .signoff strong { display: block; font: 43px/1 "Allura", "Brush Script MT", cursive; font-weight: 400; }
       .update-status { min-height: 16px; margin: 7px 0 0; color: rgba(231,237,255,.7); font-size: 11px; }
 
       @media (min-width: 700px) {
@@ -180,7 +174,7 @@
       @media (max-width: 380px) {
         body { padding-right: 15px; padding-left: 15px; }
         .header { min-height: 129px; padding-right: 36px; padding-left: 36px; }
-        .cover { width: min(100%, 310px); margin-bottom: 21px; border-radius: 25px; }
+        .cover { width: min(100%, 255px); margin-bottom: 19px; border-radius: 25px; }
         .transport { margin-right: 7px; margin-left: 7px; }
         .transport button { width: 40px; flex-basis: 40px; }
         .transport .play-button { width: 70px; height: 70px; flex-basis: 70px; }
@@ -246,12 +240,6 @@
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v18m0 0 7-7m-7 7-7-7M5 23v5h22v-5"/></svg>
         <span class="download-copy"><strong>Download</strong><span>Save for offline listening</span></span>
       </a>
-
-      <footer class="signoff">
-        <div class="signoff-rule" aria-hidden="true"><span>♡</span></div>
-        <p>With all my love,</p>
-        <strong>Angus ♡</strong>
-      </footer>
 
       <div class="player-tools">
         <div class="playlist-panel" id="track-list" hidden>
