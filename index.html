@@ -228,7 +228,7 @@
       </header>
 
       <figure class="cover">
-        <img id="cover-art" src="covers/We love you mama - 2026.png" alt="Mama, Mama (2026) album cover" />
+        <img id="cover-art" alt="Song artwork" />
       </figure>
 
       <section class="song-info" aria-labelledby="track-title">
@@ -369,10 +369,10 @@
           updateStatus.textContent = initial
             ? `${tracks.length} songs ready.`
             : "Playlist is up to date.";
-        } catch (error) {
+        } catch (exception) {
           updateStatus.textContent = "Could not reach GitHub. Try again shortly.";
           if (initial) error.textContent = "Songs could not be loaded from the update list.";
-          console.error("Playlist update failed:", error);
+          console.error("Playlist update failed:", exception);
         } finally {
           updateButton.disabled = false;
         }
