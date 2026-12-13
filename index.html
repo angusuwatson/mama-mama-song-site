@@ -76,7 +76,6 @@
       .header-icon:hover { transform: scale(1.08); background: rgba(255,255,255,.1); }
       .header-icon:focus-visible, .transport button:focus-visible, .download:focus-visible, .seek:focus-visible, .dialog-close:focus-visible { outline: 2px solid white; outline-offset: 4px; }
       .header-icon svg { width: 31px; height: 31px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 2; }
-      .menu-link { left: 0; }
       .info-button { right: 0; border: 2px solid rgba(255,255,255,.85); width: 34px; height: 34px; top: 27px; font: 500 21px/1 Georgia, serif; }
 
       .brand h1 {
@@ -235,9 +234,6 @@
   <body>
     <main class="page">
       <header class="header">
-        <button class="header-icon menu-link" id="header-playlist-toggle" type="button" aria-controls="track-list" aria-expanded="false" aria-label="Show track list">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h24M4 16h24M4 24h24" /></svg>
-        </button>
         <div class="brand">
           <h1>Mama, Mama</h1>
           <div class="brand-divider" aria-hidden="true"><span>♥</span></div>
@@ -337,10 +333,7 @@
       const trackItems = document.querySelector("#track-items");
       const trackList = document.querySelector("#track-list");
       const trackCount = document.querySelector("#playlist-count");
-      const playlistToggles = [
-        document.querySelector("#playlist-toggle"),
-        document.querySelector("#header-playlist-toggle"),
-      ];
+      const playlistToggle = document.querySelector("#playlist-toggle");
       let tracks = [];
       let trackIndex = -1;
       let shuffleEnabled = false;
@@ -361,12 +354,7 @@
 
       function setPlaylistOpen(open) {
         trackList.hidden = !open;
-        playlistToggles.forEach((button) => {
-          button.setAttribute("aria-expanded", String(open));
-          if (button.id === "header-playlist-toggle") {
-            button.setAttribute("aria-label", open ? "Hide track list" : "Show track list");
-          }
-        });
+        playlistToggle.setAttribute("aria-expanded", String(open));
       }
 
       function renderTrackList() {
@@ -512,9 +500,7 @@
       document.querySelector("#info").addEventListener("click", () => aboutDialog.showModal());
       document.querySelector("#close-dialog").addEventListener("click", () => aboutDialog.close());
       updateButton.addEventListener("click", () => refreshPlaylist());
-      playlistToggles.forEach((button) => {
-        button.addEventListener("click", () => setPlaylistOpen(trackList.hidden));
-      });
+      playlistToggle.addEventListener("click", () => setPlaylistOpen(trackList.hidden));
 
       audio.addEventListener("play", () => {
         playButton.setAttribute("aria-pressed", "true");
