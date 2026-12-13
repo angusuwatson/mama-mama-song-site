@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#132358" />
-    <meta name="description" content="Mama, Mama — a song filled with love, from New Zealand." />
+    <meta name="description" content="A Christmas song made for Mama, Mama." />
     <title>Mama, Mama (2026) — A song for you</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,7 +28,7 @@
         isolation: isolate;
         min-height: 100svh;
         margin: 0;
-        padding: 12px 18px 32px;
+        padding: 12px 18px calc(118px + env(safe-area-inset-bottom));
         overflow-x: hidden;
         color: var(--white);
         background-color: #172756;
@@ -74,19 +74,22 @@
       .brand p { margin: 1px 0 0; font: 30px/.95 "Allura", "Brush Script MT", cursive; color: var(--white); }
       .brand p span { display: inline-block; margin-left: 3px; font-family: Georgia, serif; font-size: 30px; }
 
-      .player-tools { width: min(100%, 342px); margin: 19px auto 0; }
-      .utility-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-      .utility-button { display: flex; min-height: 43px; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border: 1px solid rgba(222,231,255,.4); border-radius: 24px; color: rgba(249,248,255,.94); background: rgba(20,32,83,.55); font: 500 12px/1.2 "DM Sans", system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(8px); transition: background .2s ease, border-color .2s ease; }
-      .utility-button:hover { border-color: rgba(255,255,255,.72); background: rgba(48,59,126,.72); }
-      .utility-button:focus-visible, .track-option:focus-visible { outline: 2px solid white; outline-offset: 3px; }
-      .utility-button svg { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
-      .utility-button:disabled { opacity: .6; cursor: wait; }
-      .playlist-toggle[aria-expanded="true"] { border-color: rgba(212,190,255,.78); background: rgba(69,62,142,.7); }
-      .playlist-count { margin-left: auto; color: var(--mist); font-size: 12px; }
-      .playlist-chevron { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; transition: transform .2s ease; }
-      .playlist-toggle[aria-expanded="true"] .playlist-chevron { transform: rotate(180deg); }
-      .playlist-panel { margin-bottom: 8px; padding: 6px; border: 1px solid rgba(222,231,255,.3); border-radius: 13px; background: rgba(12,23,65,.86); box-shadow: 0 12px 28px rgba(4,10,35,.25); backdrop-filter: blur(12px); }
-      .playlist-panel[hidden] { display: none; }
+      .bottom-nav { position: fixed; z-index: 30; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); left: 12px; display: grid; width: min(calc(100% - 24px), 560px); grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; margin: 0 auto; padding: 7px 6px; border: 1px solid rgba(255,255,255,.13); border-radius: 25px; background: rgba(26, 21, 23, .88); box-shadow: 0 12px 36px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.07); backdrop-filter: blur(18px) saturate(1.25); }
+      .nav-item { display: grid; min-width: 0; min-height: 57px; align-content: center; justify-items: center; gap: 3px; padding: 4px 2px; border: 0; border-radius: 16px; color: #e9dcd4; background: transparent; font: 500 10px/1.15 "DM Sans", system-ui, sans-serif; cursor: pointer; transition: color .18s ease, background .18s ease, transform .18s ease; }
+      .nav-item:hover { color: #fff; background: rgba(255,255,255,.08); }
+      .nav-item:active { transform: scale(.94); }
+      .nav-item:disabled { opacity: .52; cursor: not-allowed; }
+      .nav-item:focus-visible, .track-option:focus-visible, .modal-close:focus-visible, .modal-action:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+      .nav-item svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+      .nav-item .filled-icon { fill: currentColor; stroke: none; }
+
+      .modal { width: min(calc(100% - 32px), 420px); max-height: min(82svh, 680px); padding: 21px; overflow: auto; border: 1px solid rgba(222,193,255,.58); border-radius: 22px; color: var(--white); background: linear-gradient(145deg, rgba(35,35,83,.97), rgba(12,22,59,.98)); box-shadow: 0 20px 70px rgba(0,0,0,.48); }
+      .modal::backdrop { background: rgba(7,14,42,.68); backdrop-filter: blur(5px); }
+      .modal-header { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+      .modal-kicker { margin: 0 0 3px; color: #c8c8f4; font: 600 10px/1.3 "DM Sans", system-ui, sans-serif; letter-spacing: .15em; text-transform: uppercase; }
+      .modal h2 { margin: 0; color: var(--white); font: 38px/1 "Allura", "Brush Script MT", cursive; }
+      .modal-close { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(255,255,255,.27); border-radius: 50%; color: var(--white); background: rgba(255,255,255,.06); font: 24px/1 "DM Sans", system-ui, sans-serif; cursor: pointer; }
+      .playlist-panel { max-height: min(48svh, 390px); margin: 0; padding: 6px; overflow: auto; border: 1px solid rgba(222,231,255,.22); border-radius: 13px; background: rgba(12,23,65,.55); }
       .playlist-items { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
       .track-option { display: grid; width: 100%; grid-template-columns: 30px 1fr auto; align-items: center; gap: 9px; padding: 9px 10px; border: 0; border-radius: 8px; color: var(--white); background: transparent; font: inherit; text-align: left; cursor: pointer; }
       .track-option:hover { background: rgba(255,255,255,.08); }
@@ -96,6 +99,22 @@
       .track-option-title { overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
       .track-option-artist { color: #cbd7f4; font-size: 11px; }
       .track-option-state { color: #e0b9ff; font-size: 11px; }
+      .modal-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+      .modal-action { display: inline-flex; min-height: 37px; align-items: center; justify-content: center; gap: 7px; padding: 7px 13px; border: 1px solid rgba(222,231,255,.35); border-radius: 20px; color: var(--white); background: rgba(255,255,255,.07); font: 500 12px/1.2 "DM Sans", system-ui, sans-serif; cursor: pointer; }
+      .modal-action:hover { background: rgba(255,255,255,.14); }
+      .modal-action:disabled { opacity: .6; cursor: wait; }
+      .modal-action svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+      .update-status { min-height: 16px; margin: 0; color: rgba(231,237,255,.7); font-size: 11px; text-align: right; }
+      .about-copy { margin: 11px 0 18px; color: #e6e7ff; font: 16px/1.65 "DM Sans", system-ui, sans-serif; }
+      .about-copy em { color: #d8bfff; font-style: normal; }
+
+      .star-layer { position: fixed; z-index: 40; inset: 0; overflow: hidden; pointer-events: none; }
+      .floating-star { position: absolute; color: var(--star-color); font-size: var(--star-size); line-height: 1; text-shadow: 0 0 12px currentColor; animation: star-rise var(--star-duration) cubic-bezier(.15,.65,.28,1) var(--star-delay) forwards; will-change: transform, opacity; }
+      @keyframes star-rise {
+        0% { opacity: 0; transform: translate(-50%, 0) scale(.35) rotate(0deg); }
+        14% { opacity: 1; }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--star-drift)), -190px) scale(1.2) rotate(var(--star-spin)); }
+      }
 
       .cover {
         position: relative;
@@ -181,6 +200,7 @@
 
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        .floating-star { animation-duration: .01ms !important; }
       }
     </style>
   </head>
@@ -238,24 +258,63 @@
         <span class="download-copy"><strong>Download</strong><span>Save for offline listening</span></span>
       </a>
 
-      <div class="player-tools">
-        <div class="playlist-panel" id="track-list" hidden>
-          <ol class="playlist-items" id="track-items"></ol>
+    </main>
+
+    <dialog class="modal" id="tracks-dialog" aria-labelledby="tracks-heading">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker" id="tracks-count">Loading tracks…</p>
+          <h2 id="tracks-heading">Track list</h2>
         </div>
-        <div class="utility-row">
-          <button class="utility-button playlist-toggle" id="playlist-toggle" type="button" aria-controls="track-list" aria-expanded="false">
-            <svg class="playlist-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9" /></svg>
-            <span>Track list</span>
-            <span class="playlist-count" id="playlist-count">Loading…</span>
-          </button>
-          <button class="utility-button update-button" id="update" type="button">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 8A6.5 6.5 0 0 0 5 4.5L3.5 6M3.5 2.8V6H7M3.5 12A6.5 6.5 0 0 0 15 15.5l1.5-1.5M16.5 17.2V14H13" /></svg>
-            <span>Update</span>
-          </button>
-        </div>
+        <button class="modal-close" id="close-tracks" type="button" aria-label="Close track list">×</button>
+      </div>
+      <div class="playlist-panel">
+        <ol class="playlist-items" id="track-items"></ol>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-action" id="update" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 8A6.5 6.5 0 0 0 5 4.5L3.5 6M3.5 2.8V6H7M3.5 12A6.5 6.5 0 0 0 15 15.5l1.5-1.5M16.5 17.2V14H13" /></svg>
+          Refresh tracks
+        </button>
         <p class="update-status" id="update-status" role="status" aria-live="polite"></p>
       </div>
-    </main>
+    </dialog>
+
+    <dialog class="modal" id="about-dialog" aria-labelledby="about-heading">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">About the artist</p>
+          <h2 id="about-heading">Angus</h2>
+        </div>
+        <button class="modal-close" id="close-about" type="button" aria-label="Close artist information">×</button>
+      </div>
+      <p class="about-copy" id="about-copy"></p>
+      <button class="modal-action" id="done-about" type="button">Done</button>
+    </dialog>
+
+    <nav class="bottom-nav" aria-label="Music player menu">
+      <button class="nav-item" id="nav-player" type="button" aria-label="Player">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12H3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3v-7H4Zm16 0h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3v-7h2Z" transform="translate(1 0)"/></svg>
+        <span>Player</span>
+      </button>
+      <button class="nav-item" id="nav-download" type="button" aria-label="Download current track" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v4h16v-4"/></svg>
+        <span>Download</span>
+      </button>
+      <button class="nav-item" id="nav-tracks" type="button" aria-label="Tracks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="2.5" cy="5" r=".7" class="filled-icon"/><circle cx="2.5" cy="12" r=".7" class="filled-icon"/><circle cx="2.5" cy="19" r=".7" class="filled-icon"/></svg>
+        <span>Tracks</span>
+      </button>
+      <button class="nav-item" id="nav-about" type="button" aria-label="About">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+        <span>About</span>
+      </button>
+      <button class="nav-item" id="nav-star" type="button" aria-label="Send stars">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9L12 2.8Z"/></svg>
+        <span>Star</span>
+      </button>
+    </nav>
+    <div class="star-layer" id="star-layer" aria-hidden="true"></div>
 
     <script>
       const manifestUrl = new URL("tracks.json", document.baseURI).href;
@@ -271,9 +330,13 @@
       const updateButton = document.querySelector("#update");
       const updateStatus = document.querySelector("#update-status");
       const trackItems = document.querySelector("#track-items");
-      const trackList = document.querySelector("#track-list");
-      const trackCount = document.querySelector("#playlist-count");
-      const playlistToggle = document.querySelector("#playlist-toggle");
+      const tracksDialog = document.querySelector("#tracks-dialog");
+      const aboutDialog = document.querySelector("#about-dialog");
+      const trackCount = document.querySelector("#tracks-count");
+      const aboutHeading = document.querySelector("#about-heading");
+      const aboutCopy = document.querySelector("#about-copy");
+      const downloadMenuButton = document.querySelector("#nav-download");
+      const starLayer = document.querySelector("#star-layer");
       let tracks = [];
       let trackIndex = -1;
       let shuffleEnabled = false;
@@ -290,11 +353,6 @@
         seek.value = progress;
         seek.style.setProperty("--progress", `${progress}%`);
         current.textContent = formatTime(audio.currentTime);
-      }
-
-      function setPlaylistOpen(open) {
-        trackList.hidden = !open;
-        playlistToggle.setAttribute("aria-expanded", String(open));
       }
 
       function renderTrackList() {
@@ -326,7 +384,10 @@
           state.textContent = index === trackIndex ? "CURRENT" : "▶";
 
           button.append(number, copy, state);
-          button.addEventListener("click", () => loadTrack(index, true));
+          button.addEventListener("click", () => {
+            loadTrack(index, true);
+            tracksDialog.close();
+          });
           item.append(button);
           trackItems.append(item);
         });
@@ -347,6 +408,7 @@
         downloadLink.href = audio.src;
         downloadLink.download = track.downloadName || `${track.title}.mp3`;
         downloadLink.removeAttribute("aria-disabled");
+        downloadMenuButton.disabled = false;
         current.textContent = "0:00";
         duration.textContent = "0:00";
         seek.value = 0;
@@ -408,6 +470,40 @@
         loadTrack((trackIndex - 1 + tracks.length) % tracks.length, true);
       }
 
+      function showArtistAbout() {
+        const artistName = tracks[trackIndex]?.artist || "Artist";
+        const placeholderBios = {
+          Angus: "Placeholder bio: Angus is a New Zealand songwriter who makes personal songs for the people he loves. Replace this with a real artist bio anytime.",
+          Finley: "Placeholder bio: Finley brings a warm, playful voice to these family Christmas songs. Replace this with a real artist bio anytime.",
+        };
+        aboutHeading.textContent = artistName;
+        aboutCopy.textContent = placeholderBios[artistName] || `Placeholder bio for ${artistName}. Replace this with a real artist bio anytime.`;
+        aboutDialog.showModal();
+      }
+
+      function sendStars() {
+        const button = document.querySelector("#nav-star");
+        const bounds = button.getBoundingClientRect();
+        const colors = ["#ffe88a", "#fff8e9", "#f0b8ff", "#8de9ff"];
+        const glyphs = ["★", "✦", "✧", "✦"];
+
+        for (let i = 0; i < 14; i += 1) {
+          const star = document.createElement("span");
+          star.className = "floating-star";
+          star.textContent = glyphs[i % glyphs.length];
+          star.style.left = `${bounds.left + bounds.width / 2 + (Math.random() - 0.5) * 20}px`;
+          star.style.top = `${bounds.top + 5}px`;
+          star.style.setProperty("--star-color", colors[i % colors.length]);
+          star.style.setProperty("--star-size", `${13 + Math.random() * 17}px`);
+          star.style.setProperty("--star-drift", `${(Math.random() - 0.5) * 170}px`);
+          star.style.setProperty("--star-spin", `${(Math.random() - 0.5) * 100}deg`);
+          star.style.setProperty("--star-duration", `${1.15 + Math.random() * 0.8}s`);
+          star.style.setProperty("--star-delay", `${Math.random() * 0.2}s`);
+          star.addEventListener("animationend", () => star.remove(), { once: true });
+          starLayer.append(star);
+        }
+      }
+
       playButton.addEventListener("click", async () => {
         error.textContent = "";
         if (audio.paused) {
@@ -437,7 +533,21 @@
       });
 
       updateButton.addEventListener("click", () => refreshPlaylist());
-      playlistToggle.addEventListener("click", () => setPlaylistOpen(trackList.hidden));
+      document.querySelector("#nav-player").addEventListener("click", () => {
+        document.querySelector("#player").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      downloadMenuButton.addEventListener("click", () => downloadLink.click());
+      document.querySelector("#nav-tracks").addEventListener("click", () => tracksDialog.showModal());
+      document.querySelector("#nav-about").addEventListener("click", showArtistAbout);
+      document.querySelector("#nav-star").addEventListener("click", sendStars);
+      document.querySelector("#close-tracks").addEventListener("click", () => tracksDialog.close());
+      document.querySelector("#close-about").addEventListener("click", () => aboutDialog.close());
+      document.querySelector("#done-about").addEventListener("click", () => aboutDialog.close());
+      [tracksDialog, aboutDialog].forEach((dialog) => {
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) dialog.close();
+        });
+      });
 
       audio.addEventListener("play", () => {
         playButton.setAttribute("aria-pressed", "true");
