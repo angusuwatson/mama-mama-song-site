@@ -3,27 +3,36 @@
   "tracks": [
     {
       "id": "2024",
-      "title": "Mama, Mama (2024)",
+      "title": "Mama, Mama, we love you (2024)",
       "artist": "Finley",
-      "audio": "songs/Mama Mama, we love you - Finley 2024.mp3",
-      "downloadName": "Mama Mama, we love you - Finley 2024.mp3",
-      "cover": "covers/We love you mama - 2024.jpg"
+      "audio": "songs/Mama Mama, we love you - 2024 (F).mp3",
+      "downloadName": "Mama Mama, we love you - 2024 (F).mp3",
+      "cover": "covers/We love you mama - 2024.jpg",
+      "album": "We love you Mama",
+      "year": "2024",
+      "trackNumber": "01"
     },
     {
       "id": "2025",
-      "title": "Mama, Mama (2025)",
+      "title": "Mama, Mama, we love you (2025)",
       "artist": "Finley",
-      "audio": "songs/Mama Mama, we love you - Finley 2025.mp3",
-      "downloadName": "Mama Mama, we love you - Finley 2025.mp3",
-      "cover": "covers/We love you mama - 2025.jpg"
+      "audio": "songs/Mama Mama, we love you - 2025 (F).mp3",
+      "downloadName": "Mama Mama, we love you - 2025 (F).mp3",
+      "cover": "covers/We love you mama - 2025.jpg",
+      "album": "We love you Mama",
+      "year": "2025",
+      "trackNumber": "02"
     },
     {
       "id": "2026",
-      "title": "Mama, Mama (2026)",
-      "artist": "Angus",
+      "title": "Mama, Mama, we love you (2026)",
+      "artist": "Finley & Riley",
       "audio": "songs/Mama Mama, we love you - 2026 (F&R).mp3",
       "downloadName": "Mama Mama, we love you - 2026 (F&R).mp3",
-      "cover": "covers/We love you mama - 2026.png"
+      "cover": "covers/We love you mama - 2026.png",
+      "album": "We love you Mama",
+      "year": "2026",
+      "trackNumber": "03"
     }
   ]
 }
