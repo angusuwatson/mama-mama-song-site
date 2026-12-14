@@ -484,9 +484,8 @@
       function showArtistAbout() {
         const artistName = tracks[trackIndex]?.artist || "Artist";
         const placeholderBios = {
-          Angus: "Placeholder bio: Angus is a New Zealand songwriter who makes personal songs for the people he loves. Replace this with a real artist bio anytime.",
-          Finley: "Placeholder bio: Finley brings a warm, playful voice to these family Christmas songs. Replace this with a real artist bio anytime.",
-          "Finley & Riley": "Placeholder bio: Finley and Riley are a creative duo bringing warmth and family spirit to these songs. Replace this with a real artist bio anytime.",
+          Finley: "Finley started off shy with her début single in 2024, but now she brings a warm, playful (and sometimes shrill) voice to her expanding vocal career.",
+          "Finley & Riley": "Finley & Riley are a dynamic duo that scream and fight all the time, but overcame their differences and used that energy to sing this song together for their mama.",
         };
         aboutHeading.textContent = artistName;
         aboutCopy.textContent = placeholderBios[artistName] || `Placeholder bio for ${artistName}. Replace this with a real artist bio anytime.`;
