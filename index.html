@@ -139,6 +139,9 @@
       .track-title { margin: 0; color: var(--white); font-size: clamp(24px, 6.5vw, 30px); font-weight: 500; letter-spacing: .015em; }
       .artist { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 7px 0 4px; color: #dce5ff; font-size: 20px; }
       .artist svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+      .artist-name { padding: 0; border: 0; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+      .artist-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .artist-name:focus-visible { outline: 2px solid white; outline-offset: 3px; border-radius: 2px; }
       .player { width: 100%; }
       .timeline { display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; gap: 9px; color: var(--white); font-size: 16px; font-variant-numeric: tabular-nums; }
       .timeline span:last-child { text-align: right; }
@@ -229,7 +232,7 @@
 
       <section class="song-info" aria-labelledby="track-title">
         <h2 class="track-title" id="track-title">Mama, Mama (2026)</h2>
-        <p class="artist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M19 11.5v.5a7 7 0 0 1-14 0v-.5M12 19v3m-4 0h8"/></svg> <span id="artist">Angus</span></p>
+        <p class="artist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M19 11.5v.5a7 7 0 0 1-14 0v-.5M12 19v3m-4 0h8"/></svg> <button class="artist-name" id="artist-link" type="button" aria-haspopup="dialog" aria-controls="about-dialog"><span id="artist">Angus</span></button></p>
       </section>
 
       <section class="player" id="player" aria-label="Song player">
@@ -544,6 +547,7 @@
       downloadMenuButton.addEventListener("click", downloadCurrentTrack);
       document.querySelector("#nav-tracks").addEventListener("click", () => tracksDialog.showModal());
       document.querySelector("#nav-about").addEventListener("click", showArtistAbout);
+      document.querySelector("#artist-link").addEventListener("click", showArtistAbout);
       document.querySelector("#nav-love").addEventListener("click", sendLove);
       document.querySelector("#close-tracks").addEventListener("click", () => tracksDialog.close());
       document.querySelector("#close-about").addEventListener("click", () => aboutDialog.close());
